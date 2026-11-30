@@ -1,0 +1,5 @@
+require "#{File.dirname(__FILE__)}/config/application"
+
+require "capistrano/sloop_ops"
+Dir.glob("lib/capistrano/tasks/*.rake").each { |r| import r }
+Dir.glob("lib/capistrano/tasks/*.cap").each { |r| import r }

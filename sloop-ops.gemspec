@@ -14,13 +14,16 @@ Gem::Specification.new do |spec|
   spec.required_ruby_version = ">= 3.4"
 
   spec.files = Dir.chdir(__dir__) do
-    Dir["lib/**/*", "README.md", "LICENSE"].select { |path| File.file?(path) }
+    Dir["exe/*", "lib/**/*", "templates/**/*", "README.md", "LICENSE"].select { |path| File.file?(path) }
   end
   spec.require_paths = ["lib"]
+  spec.bindir = "exe"
+  spec.executables = ["sloop-ops"]
 
   spec.add_dependency "capistrano3-puma"
   spec.add_dependency "capistrano-sidekiq"
   spec.add_dependency "prun-ops"
   spec.add_dependency "sidekiq"
   spec.add_dependency "whenever"
+  spec.add_dependency "whenever-test"
 end

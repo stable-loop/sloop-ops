@@ -7,6 +7,7 @@ PATH
       prun-ops
       sidekiq
       whenever
+      whenever-test
 
 GEM
   remote: https://rubygems.org/
@@ -90,7 +91,6 @@ PLATFORMS
 
 DEPENDENCIES
   sloop-ops!
-  whenever-test
 
 CHECKSUMS
   airbrussh (1.6.2) sha256=3278655b2d957d774589a17e01496149288cbd8f1158b377581d82db006401cc
