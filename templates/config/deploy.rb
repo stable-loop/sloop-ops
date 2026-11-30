@@ -9,19 +9,13 @@ set :rvm_ruby_version, File.read(".ruby-version").strip
 set :rvm_custom_path, "/usr/share/rvm"
 
 
-# PUMA:
-# Run 'cap production puma:systemd:config' to setup teh linux service
-
-# set :puma_threads, [4, 16]
-# set :puma_workers, 0
+# PUMA
 set :puma_service_unit_type, "notify"
+set :puma_systemctl_user, :system
+set :puma_service_unit_env_vars, ["PORT=#{App[:port]}"]
 set :puma_access_log, "#{release_path}/log/puma.access.log"
 set :puma_error_log, "#{release_path}/log/puma.error.log"
 set :puma_bind, "tcp://0.0.0.0:#{App[:port]}"
-# set :puma_conf, "#{shared_path}/puma.rb"
-# set :puma_state, "#{shared_path}/tmp/pids/puma.state"
-# set :puma_pid, "#{shared_path}/tmp/pids/puma.pid"
-# set :puma_preload_app, true
 
 # SIDEKIQ:
 set :sidekiq_roles, :app
