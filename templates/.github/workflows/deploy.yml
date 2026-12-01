@@ -1,0 +1,32 @@
+name: Deploy
+
+on:
+  workflow_call:
+    secrets:
+      SSH_PRIVATE_KEY:
+        required: true
+      RAILS_MASTER_KEY:
+        required: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Configure SSH
+        uses: webfactory/ssh-agent@v0.10.0
+        with:
+          ssh-private-key: ${{ secrets.SSH_PRIVATE_KEY }}
+
+      - name: Checkout code
+        uses: actions/checkout@v5
+
+      - name: Set up Ruby
+        uses: ruby/setup-ruby@v1
+        with:
+          bundler-cache: true
+
+      - name: Deploy to production
+        run: |
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+          echo "${{ secrets.RAILS_MASTER_KEY }}" > config/master.key
+          bundle exec cap production deploy

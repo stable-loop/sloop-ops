@@ -10,30 +10,41 @@ module Sloop
         "Capfile" => "Capfile",
         "config/deploy/production.rb" => "config/deploy/production.rb"
       }.freeze
+      CICD_TEMPLATES = %w[
+        cicd.yml
+        deploy.yml
+        rspec_tests.yml
+        rubocop_lint.yml
+        scan_js.yml
+        system-test.yml
+      ].to_h { |name| [".github/workflows/#{name}", ".github/workflows/#{name}"] }.freeze
 
       def self.run(args)
-        return usage unless args.first == "init"
+        return usage unless %w[init cicd].include?(args.first)
 
-        return usage unless args == ["init"]
+        return usage unless args == ["init"] || args == ["cicd"]
 
         target = Dir.pwd
-        destination_files = TEMPLATES.values.map { |path| File.join(target, path) }
+        templates = args.first == "cicd" ? CICD_TEMPLATES : TEMPLATES
+        destination_files = templates.values.map { |path| File.join(target, path) }
         existing_files = destination_files.select { |path| File.exist?(path) || File.symlink?(path) }
         unless existing_files.empty?
           existing_files.each { |path| warn "Error: #{path} already exists" }
           return 1
         end
 
-        TEMPLATES.each do |source, destination|
+        templates.each do |source, destination|
           destination_path = File.join(target, destination)
           FileUtils.mkdir_p(File.dirname(destination_path))
           FileUtils.cp(File.join(__dir__, "../../../templates", source), destination_path)
           puts "Created #{destination_path}"
         end
 
-        unless system("wheneverize", ".", chdir: target)
-          warn "Error: wheneverize failed"
-          return 1
+        if args.first == "init"
+          unless system("wheneverize", ".", chdir: target)
+            warn "Error: wheneverize failed"
+            return 1
+          end
         end
 
         0
@@ -43,7 +54,7 @@ module Sloop
       end
 
       def self.usage
-        warn "Usage: sloop-ops init"
+        warn "Usage: sloop-ops init | cicd"
         1
       end
       private_class_method :usage

@@ -1,0 +1,23 @@
+name: CI/CD
+
+on:
+  pull_request:
+  push:
+    branches: [ main ]
+
+jobs:
+  scan_js:
+    uses: ./.github/workflows/scan_js.yml
+
+  rubocop_lint:
+    uses: ./.github/workflows/rubocop_lint.yml
+
+  rspec_tests:
+    uses: ./.github/workflows/rspec_tests.yml
+    secrets: inherit
+
+  deploy:
+    needs: [scan_js, rubocop_lint, rspec_tests]
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+    uses: ./.github/workflows/deploy.yml
+    secrets: inherit
