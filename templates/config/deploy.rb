@@ -12,7 +12,7 @@ set :rvm_custom_path, "/usr/share/rvm"
 # PUMA
 set :puma_service_unit_type, "notify"
 set :puma_systemctl_user, :system
-set :puma_service_unit_env_vars, ["PORT=#{App[:port]}"]
+set :puma_service_unit_env_vars, [ "PORT=#{App[:port]}" ]
 set :puma_access_log, "#{release_path}/log/puma.access.log"
 set :puma_error_log, "#{release_path}/log/puma.error.log"
 set :puma_bind, "tcp://0.0.0.0:#{App[:port]}"
